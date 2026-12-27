@@ -30,6 +30,10 @@ Next.js / Tailwind CSS / Claude API / Gemini API(画像生成、有料)
     npm run dev
     node --test lib/eyecatch.test.ts
 
+公開デモ: https://ai-eyecatch.vercel.app
+
+## 確認したこと
+- 公開版で3案を生成し、すべて1344x756。指示文の作成から3枚そろうまで約23秒(1回の測定)
+
 ## 確認していないこと
-- 実際のClaude・Gemini APIでの生成と、30秒以内に完成するか(偽のサーバーでの確認のみ)
 - スマホ実機(画像のダウンロードを含む)
