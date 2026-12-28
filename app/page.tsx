@@ -55,6 +55,7 @@ export default function Page() {
   async function generate(e: React.FormEvent) {
     e.preventDefault();
     if (busy) return;
+    if (cards.some((c) => c.url) && !window.confirm("今の画像は消えます。残したい画像は先にダウンロードしてください。作り直しますか?")) return;
     const id = ++run.current;
     const start = now();
     setBusy(true);
@@ -75,6 +76,7 @@ export default function Page() {
   }
 
   async function retry(i: number) {
+    if (cards[i].url && !window.confirm("この案の画像は消えます。作り直しますか?")) return;
     setBusy(true);
     setSelected((s) => (s === i ? null : s));
     await draw(i, cards[i].prompt, run.current);
